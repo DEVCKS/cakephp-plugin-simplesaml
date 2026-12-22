@@ -1,6 +1,37 @@
 Changelog
 =========
 
+## Unreleased
+
+## 2.6.0
+
+### Added
+
+- Added `isListOf` assertion.
+- Added `isNonEmptyListOf` assertion.
+
+## 2.5.1
+
+### Fixed
+
+- Reject trailing newlines on `unicodeLetters`.
+
+## 2.5.0
+
+### Added
+
+- Added `keysExist`, and the `nullOrKeysExist`, `allKeysExist`, and `allNullOrKeysExist` variants.
+
+### Changed
+
+- `propertyExists` now preserves `class-string` and object types through its return value, improving static analysis support.
+
+## 2.4.1
+
+### Fixed
+
+- Corrected `uuid` assertion to prevent braces and prefixes being _inside_ the value.
+
 ## 2.4.0
 
 ### Changed

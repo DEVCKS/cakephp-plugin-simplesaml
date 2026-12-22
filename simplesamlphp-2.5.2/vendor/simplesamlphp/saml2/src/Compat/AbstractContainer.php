@@ -26,23 +26,39 @@ abstract class AbstractContainer
     /** @var array */
     protected array $extRegistry = [];
 
-    /** @var array|null */
-    protected ?array $blacklistedEncryptionAlgorithms = [
-        EncryptionAlgorithmFactory::DEFAULT_BLACKLIST,
-        KeyTransportAlgorithmFactory::DEFAULT_BLACKLIST,
-        SignatureAlgorithmFactory::DEFAULT_BLACKLIST,
+    /** @var array */
+    protected array $blacklistedEncryptionAlgorithms = [
+        ...EncryptionAlgorithmFactory::DEFAULT_BLACKLIST,
+        ...KeyTransportAlgorithmFactory::DEFAULT_BLACKLIST,
+    ];
+
+    /** @var array */
+    protected array $blacklistedSignatureAlgorithms = [
+        ...SignatureAlgorithmFactory::DEFAULT_BLACKLIST,
     ];
 
 
     /**
      * Get the list of algorithms that are blacklisted for any encryption operation.
      *
-     * @return string[]|null An array with all algorithm identifiers that are blacklisted, or null if we want to use the
+     * @return string[] An array with all algorithm identifiers that are blacklisted, or null if we want to use the
      * defaults.
      */
-    public function getBlacklistedEncryptionAlgorithms(): ?array
+    public function getBlacklistedEncryptionAlgorithms(): array
     {
         return $this->blacklistedEncryptionAlgorithms;
+    }
+
+
+    /**
+     * Get the list of algorithms that are blacklisted for any signature operation.
+     *
+     * @return string[] An array with all algorithm identifiers that are blacklisted, or null if we want to use the
+     * defaults.
+     */
+    public function getBlacklistedSignatureAlgorithms(): array
+    {
+        return $this->blacklistedSignatureAlgorithms;
     }
 
 
@@ -118,15 +134,6 @@ abstract class AbstractContainer
 
 
     /**
-     * Set the list of algorithms that are blacklisted for any encryption operation.
-     *
-     * @param string[]|null $algos An array with all algorithm identifiers that are blacklisted,
-     *   or null if we want to use the defaults.
-     */
-    abstract public function setBlacklistedAlgorithms(?array $algos): void;
-
-
-    /**
      * Get a PSR-3 compatible logger.
      * @return \Psr\Log\LoggerInterface
      */
@@ -181,4 +188,26 @@ abstract class AbstractContainer
      * Get the system clock, using UTC for a timezone
      */
     abstract public function getClock(): ClockInterface;
+
+
+    /**
+     * @returns \SimpleSAML\XMLSecurity\Key\PublicKey[]
+     */
+    public function getPublicSigningKeysForEntity(string $entity): array
+    {
+        return [];
+    }
+
+
+    /**
+     * A limit on how much data can be returned gzinflate() when processing a message.
+     *
+     * @return int max bytes to decode before considering the message an attack
+     *
+     * @deprecated  Implementation for backwards compatibility - will become abstract in a future release
+     */
+    public function getInflateSizeLimit(): int
+    {
+        return 100 * 1024;
+    }
 }

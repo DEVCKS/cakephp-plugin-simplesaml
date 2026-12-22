@@ -34,6 +34,7 @@ abstract class AbstractTwigCallable implements TwigCallableInterface
             'needs_charset' => false,
             'needs_is_sandboxed' => false,
             'is_variadic' => false,
+            'always_allowed_in_sandbox' => false,
             'deprecation_info' => null,
             'deprecated' => false,
             'deprecating_package' => '',
@@ -113,11 +114,21 @@ abstract class AbstractTwigCallable implements TwigCallableInterface
         return $this->options['needs_is_sandboxed'];
     }
 
+    public function isAlwaysAllowedInSandbox(): bool
+    {
+        return $this->options['always_allowed_in_sandbox'];
+    }
+
     /**
      * @return static
      */
     public function withDynamicArguments(string $name, string $dynamicName, array $arguments): self
     {
+        $expected = substr_count($dynamicName, '*');
+        if ($expected !== \count($arguments)) {
+            trigger_deprecation('twig/twig', '3.32', 'Passing a dynamic argument count that does not match the wildcard count for %s "%s" is deprecated: expected %d, got %d.', $this->getType(), $dynamicName, $expected, \count($arguments));
+        }
+
         $new = clone $this;
         $new->name = $name;
         $new->dynamicName = $dynamicName;

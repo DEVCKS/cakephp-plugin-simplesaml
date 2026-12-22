@@ -578,7 +578,7 @@ class SP extends Auth\Source
                 if (array_key_exists('SPNameQualifier', $nameId) && $nameId['SPNameQualifier'] !== null) {
                     $nid->setSPNameQualifier($nameId['SPNameQualifier']);
                 }
-                if (array_key_exists('SPProvidedID', $nameId) && $nameId['SPProvidedId'] !== null) {
+                if (array_key_exists('SPProvidedID', $nameId) && $nameId['SPProvidedID'] !== null) {
                     $nid->setSPProvidedID($nameId['SPProvidedID']);
                 }
                 if (array_key_exists('Format', $nameId) && $nameId['Format'] !== null) {
@@ -1196,7 +1196,7 @@ class SP extends Auth\Source
      *
      * @param string $idpEntityId  The entity ID of the IdP.
      */
-    public function handleLogout(string $idpEntityId): never
+    public function handleLogout(string $idpEntityId): void
     {
         /* Call the logout callback we registered in onProcessingCompleted(). */
         $this->callLogoutCallback($idpEntityId);

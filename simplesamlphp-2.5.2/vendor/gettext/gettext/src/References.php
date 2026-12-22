@@ -11,6 +11,8 @@ use ReturnTypeWillChange;
 
 /**
  * Class to manage the references of a translation.
+ *
+ * @phpstan-consistent-constructor
  */
 class References implements JsonSerializable, Countable, IteratorAggregate
 {
@@ -22,6 +24,10 @@ class References implements JsonSerializable, Countable, IteratorAggregate
         $references->references = $state['references'];
 
         return $references;
+    }
+
+    public function __construct()
+    {
     }
 
     public function __debugInfo()
@@ -49,14 +55,14 @@ class References implements JsonSerializable, Countable, IteratorAggregate
     }
 
     #[ReturnTypeWillChange]
-    public function getIterator()
+    public function getIterator(): \Traversable
     {
         return new ArrayIterator($this->references);
     }
 
     public function count(): int
     {
-        return array_reduce($this->references, function ($carry, $item) {
+        return array_reduce($this->references, function (int $carry, $item): int {
             return $carry + (count($item) ?: 1);
         }, 0);
     }

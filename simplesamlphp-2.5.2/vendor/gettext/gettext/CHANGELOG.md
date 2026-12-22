@@ -6,13 +6,34 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 Previous releases are documented in [github releases](https://github.com/oscarotero/Gettext/releases)
 
+## [5.8.0] - 2026-12-21
+### Added
+- Add `Merge::DISABLED_OURS` to keep a re-added string active [#319]
+
+### Changed
+- `MoGenerator` writes the header entry by default, so `.mo` files keep `Plural-Forms`. Use `includeHeaders(false)` to leave it out.
+- `MoGenerator` leaves out translations flagged `fuzzy`, as `msgfmt` does. Use `includeFuzzy()` to keep them.
+
+### Fixed
+- Keep plural translations when merging with a template [#318]
+- Escape header values in PoGenerator [#315]
+- `PoGenerator` prefixes every line of a multiline disabled (obsolete) string with `#~`, so tools such as `msgcat` accept the output [#320].
+
+## [5.7.4] - 2026-11-20
+### Fixed
+- Add PHPStan level 5 - [#304]
+- Add Rector and apply basic rules - [#305], [#306], [#312]
+- PHP 8.5 and 8.6 support [#308], [#313]
+- Treat "0" as a valid string - [#311]
+- Keep comments written before an empty comment line - [#314]
+
 ## [5.7.3] - 2024-12-01
 ### Fixed
-- Php 8.4 support [#302].
+- PHP 8.4 support [#302].
 
 ## [5.7.2] - 2024-11-24
 ### Fixed
-- Php 8.4 support [#300].
+- PHP 8.4 support [#300].
 
 ## [5.7.1] - 2024-07-24
 ### Fixed
@@ -137,7 +158,21 @@ Previous releases are documented in [github releases](https://github.com/oscarot
 [#299]: https://github.com/php-gettext/Gettext/issues/299
 [#300]: https://github.com/php-gettext/Gettext/issues/300
 [#302]: https://github.com/php-gettext/Gettext/issues/302
+[#304]: https://github.com/php-gettext/Gettext/issues/304
+[#305]: https://github.com/php-gettext/Gettext/issues/305
+[#306]: https://github.com/php-gettext/Gettext/issues/306
+[#308]: https://github.com/php-gettext/Gettext/issues/308
+[#311]: https://github.com/php-gettext/Gettext/issues/311
+[#312]: https://github.com/php-gettext/Gettext/issues/312
+[#313]: https://github.com/php-gettext/Gettext/issues/313
+[#314]: https://github.com/php-gettext/Gettext/issues/314
+[#315]: https://github.com/php-gettext/Gettext/issues/315
+[#318]: https://github.com/php-gettext/Gettext/issues/318
+[#319]: https://github.com/php-gettext/Gettext/issues/319
+[#320]: https://github.com/php-gettext/Gettext/issues/320
 
+[5.8.0]: https://github.com/php-gettext/Gettext/compare/v5.7.4...v5.8.0
+[5.7.4]: https://github.com/php-gettext/Gettext/compare/v5.7.3...v5.7.4
 [5.7.3]: https://github.com/php-gettext/Gettext/compare/v5.7.2...v5.7.3
 [5.7.2]: https://github.com/php-gettext/Gettext/compare/v5.7.1...v5.7.2
 [5.7.1]: https://github.com/php-gettext/Gettext/compare/v5.7.0...v5.7.1

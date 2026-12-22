@@ -5,9 +5,55 @@
 This document lists the changes between versions of SimpleSAMLphp.
 See the [upgrade notes](https://simplesamlphp.org/docs/stable/simplesamlphp-upgrade-notes.html) for specific information about upgrading.
 
-## Version 2.5.3
+## Version 2.5.7
 
 Released TBD
+
+## Version 2.5.6
+
+Released 2026-12-15
+
+* Prevent creating a new session until necessary (#2685)
+* Bump dependencies, fixing many vulnerabilities.
+* NOTE: This update requires that you remove all existing sessions from your session store.
+
+## Version 2.5.5
+
+* Fix: MDQ metadata source does not bind the returned entity to the requested one (GHSA-f5r3-7fq4-pmfw)
+* Bump dependencies (several twig-advisories)
+
+`saml2`
+
+* Fix defect error-handling on malformed XML-input (GHSA-48pv-rhh3-85qr)
+
+## Version 2.5.4
+
+Released 2026-11-09
+
+* Fix typo in MetadataTest docblock (#2669)
+* Fix admin federation page calling a removed SAMLBuilder method (#2672)
+* Include _head.twig from post as well as base (#2676)
+* Several doc improvements (#2679, #2680)
+* Fix SPProvidedID array key casing typo when configuring Subject NameID in SP (#2686)
+* Add container-method to limit gzinflate
+* Several chores, deprecation fixes and dependency bumps
+
+`saml2`
+
+* Fix a possible DoS in the HTTPRedirect-binding by limiting the input-size of payloads passed to gzinflate()
+
+## Version 2.5.3
+
+Released 2026-08-09
+
+* Added `SimpleSAML\Database::readPrimary()`, for reads that must not be served by a possibly lagging secondary
+* Fix method return-type that broke the Single Logout flow
+* Fix for setting a proxy (#2662)
+* Fix multiauth not delegating when num srcs is 1 (#2663)
+* Don't delegate to preselect on discovery if it is not saved in the state (#2658)
+* Fix variable name typo in `src/SimpleSAML/Metadata/MetaDataStorageHandlerXML.php` which
+  caused raising PHP Type Error even when XML was successfully fetched from given URI.
+* Incomplete fix for CVE-2024-52596
 
 ## Version 2.5.2
 
@@ -368,7 +414,7 @@ to an incorrect error message.
 
 ## Version 2.2.1
 
-Released 2014-03-17
+Released 2024-03-17
 
 * Fix regression in bin/initMDSPdo.php (was #1892)
 * Fix regression in translations, causing a fallback to English (#2009 + #2010)

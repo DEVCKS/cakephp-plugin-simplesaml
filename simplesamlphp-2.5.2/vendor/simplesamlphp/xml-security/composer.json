@@ -44,10 +44,15 @@
         "ext-spl": "*",
 
         "simplesamlphp/assert": "~2.0",
-        "simplesamlphp/xml-common": "~2.7"
+        "simplesamlphp/xml-common": "~2.8"
     },
     "require-dev": {
         "simplesamlphp/simplesamlphp-test-framework": "~1.11"
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-master": "v2.4.x-dev"
+        }
     },
     "config": {
         "allow-plugins": {

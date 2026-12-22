@@ -33,15 +33,14 @@
         "simplesamlphp/assert": "~2.0",
         "simplesamlphp/xml-common": "~2.8",
         "simplesamlphp/xml-security": "~2.3",
-        "simplesamlphp/xml-soap": "~2.3",
-        "robrichards/xmlseclibs": "^3.1"
+        "simplesamlphp/xml-soap": "~2.3"
     },
     "require-dev": {
         "ext-intl": "*",
 
         "beste/clock": "~3.0",
         "mockery/mockery": "~1.6",
-        "simplesamlphp/simplesamlphp": "2.5.*",
+        "simplesamlphp/simplesamlphp": "^2.5",
         "simplesamlphp/simplesamlphp-test-framework": "~1.11",
         "icanhazstring/composer-unused": "^0.9.6"
     },
@@ -61,7 +60,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-master": "v6.1.x-dev"
+            "dev-master": "v6.3.x-dev"
         }
     },
     "config": {
@@ -71,6 +70,9 @@
             "simplesamlphp/composer-module-installer": false,
             "phpstan/extension-installer": true,
             "simplesamlphp/composer-xmlprovider-installer": true
+        },
+        "audit": {
+            "block-insecure": false
         }
     },
     "scripts": {
